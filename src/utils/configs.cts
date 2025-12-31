@@ -8,4 +8,5 @@ export const configs = {
 	BASE_DIR: "./src",
 	STUBS_DIR: "stubs",
 	COMPONENT_FOLDER: "/components",
+	FRAMEWORKS: ["vue", "angular", "react", "svelte", "qwik", "astro", "solid"],
 };

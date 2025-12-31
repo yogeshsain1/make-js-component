@@ -6,6 +6,7 @@ import qwikWizard from "./frameworks/qwik/qwik.mjs";
 import reactWizard from "./frameworks/react/react.mjs";
 import svelteWizard from "./frameworks/svelte/svelte.mjs";
 import vueWizard from "./frameworks/vue/vue.mjs";
+import solidWizard from "./frameworks/solid/solid.mjs";
 import { capitalizeFirstLetter } from "./utils.mjs";
 
 const program = new Command();
@@ -36,7 +37,7 @@ interface PromptProps {
 
 const wizard: () => Promise<Answers> = async () => {
 	// Parse command line arguments using commander
-	const frameworks: FrameworksType[] = ["Vue", "Angular", "React", "Svelte", "Qwik", "Astro"];
+	const frameworks: FrameworksType[] = ["Vue", "Angular", "React", "Svelte", "Qwik", "Astro", "Solid"];
 
 	program
 		.option("--name <value>", "Specify a name")
@@ -47,6 +48,7 @@ const wizard: () => Promise<Answers> = async () => {
 		.option("--svelte", "Create a Svelte component")
 		.option("--qwik", "Create a Qwik component")
 		.option("--astro", "Create an Astro component")
+		.option("--solid", "Create a Solid component")
 		.option("--folder <value>", "Specify the subfolder")
 		.option("--multiple", "Creating multiple components at once")
 		.parse(process.argv);
@@ -67,7 +69,9 @@ const wizard: () => Promise<Answers> = async () => {
 						  ? "qwik"
 						  : null || options.astro
 							  ? "astro"
-							  : null || "";
+								: null || options.solid
+									? "solid"
+									: null || "";
 
 	const folderFromFlag: string = options.folder || "";
 	const multipleFromFlag: boolean = options.multiple || false;
@@ -138,6 +142,8 @@ const wizard: () => Promise<Answers> = async () => {
 						return qwikWizard(componentName, folder);
 					case "Astro":
 						return astroWizard(componentName, folder);
+					case "Solid":
+						return solidWizard(componentName, folder);
 					default:
 						throw new Error("A valid framework must be selected");
 				}
